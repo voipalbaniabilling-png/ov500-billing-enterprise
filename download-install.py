@@ -198,7 +198,7 @@ def automatic_config(run):
  config={'root':'/opt/ov500','base_url':'https://'+address,'http_port':443,'timezone':zone,'admin_email':'admin@billing.invalid','company':'VOIPALBANIA Billing'}
  tls=pathlib.Path('/etc/ov500/bootstrap-tls');tls.mkdir(parents=True,mode=0o700,exist_ok=False)
  cert=tls/'certificate.pem';key=tls/'private-key.pem'
- p=subprocess.run(['openssl','req','-x509','-newkey','rsa:3072','-sha256','-nodes','-days','365','-subj','/CN='+address,'-addext','subjectAltName=IP:'+address,'-keyout',str(key),'-out',str(cert)],capture_output=True,text=True)
+ p=subprocess.run(['openssl','req','-x509','-newkey','rsa:3072','-sha256','-nodes','-days','365','-subj','/CN='+address,'-addext','subjectAltName=IP:'+address,'-addext','basicConstraints=critical,CA:FALSE','-addext','keyUsage=critical,digitalSignature,keyEncipherment','-addext','extendedKeyUsage=serverAuth','-keyout',str(key),'-out',str(cert)],capture_output=True,text=True)
  if p.returncode:raise RuntimeError('Unable to create initial HTTPS certificate; preserve installer diagnostics')
  key.chmod(0o600);cert.chmod(0o644);config.update(tls_certificate=str(cert),tls_key=str(key))
  target=run/'automatic-install.json';fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
