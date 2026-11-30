@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Download a pinned Billing release; prepare privately before the native installer runs."""
-import ipaddress,platform,socket,zoneinfo,argparse,hashlib,json,os,pathlib,re,shutil,ssl,stat,subprocess,sys,tarfile,tempfile,urllib.parse,urllib.request
+import secrets,time
+import datetime,ipaddress,platform,socket,zoneinfo,argparse,hashlib,json,os,pathlib,re,shutil,ssl,stat,subprocess,sys,tarfile,tempfile,urllib.parse,urllib.request
 HERE=pathlib.Path(__file__).resolve().parent
 MAX_DOWNLOAD=2*1024**3
 MAX_EXPANDED=8*1024**3
@@ -198,9 +199,24 @@ def automatic_config(run):
  config={'root':'/opt/ov500','base_url':'https://'+address,'http_port':443,'timezone':zone,'admin_email':'admin@billing.invalid','company':'VOIPALBANIA Billing'}
  tls=pathlib.Path('/etc/ov500/bootstrap-tls');tls.mkdir(parents=True,mode=0o700,exist_ok=False)
  cert=tls/'certificate.pem';key=tls/'private-key.pem'
- p=subprocess.run(['openssl','req','-x509','-newkey','rsa:3072','-sha256','-nodes','-days','365','-subj','/CN='+address,'-addext','subjectAltName=IP:'+address,'-addext','basicConstraints=critical,CA:FALSE','-addext','keyUsage=critical,digitalSignature,keyEncipherment','-addext','extendedKeyUsage=serverAuth','-keyout',str(key),'-out',str(cert)],capture_output=True,text=True)
- if p.returncode:raise RuntimeError('Unable to create initial HTTPS certificate; preserve installer diagnostics')
- key.chmod(0o600);cert.chmod(0o644);config.update(tls_certificate=str(cert),tls_key=str(key))
+ issuer=tls/'issuer';issuer.mkdir(mode=0o700)
+ ca=issuer/'certificate.pem';ca_key=issuer/'private-key.pem';csr=tls/'leaf.csr';leaf=tls/'leaf.pem';ext=tls/'leaf.ext'
+ commands=[
+  ['openssl','req','-x509','-newkey','rsa:3072','-sha256','-nodes','-days','365','-subj','/CN=OV500 installation authority '+secrets.token_hex(8),'-addext','basicConstraints=critical,CA:TRUE','-addext','keyUsage=critical,keyCertSign,cRLSign','-keyout',str(ca_key),'-out',str(ca)],
+  ['openssl','req','-new','-newkey','rsa:3072','-nodes','-subj','/CN='+address,'-keyout',str(key),'-out',str(csr)]]
+ for command in commands:
+  p=subprocess.run(command,capture_output=True,text=True)
+  if p.returncode:raise RuntimeError('Unable to create private HTTPS identity; preserve installer diagnostics')
+ ext.write_text('basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nsubjectAltName=IP:'+address+'\n')
+ # Leaf expiry stays inside the newly generated issuer lifetime.
+ end=subprocess.check_output(['openssl','x509','-in',str(ca),'-noout','-enddate'],text=True).strip().split('=',1)[1]
+ lifetime=max(1,int((datetime.datetime.strptime(end,'%b %d %H:%M:%S %Y %Z').replace(tzinfo=datetime.timezone.utc).timestamp()-time.time())/86400))
+ p=subprocess.run(['openssl','x509','-req','-in',str(csr),'-CA',str(ca),'-CAkey',str(ca_key),'-set_serial','0x'+secrets.token_hex(16),'-days',str(lifetime),'-sha256','-extfile',str(ext),'-out',str(leaf)],capture_output=True,text=True)
+ if p.returncode:raise RuntimeError('Unable to sign initial HTTPS certificate')
+ subprocess.run(['openssl','verify','-purpose','sslserver','-verify_ip',address,'-CAfile',str(ca),str(leaf)],capture_output=True,check=True)
+ cert.write_bytes(leaf.read_bytes()+ca.read_bytes());key.chmod(0o600);ca_key.chmod(0o600);cert.chmod(0o644);ca.chmod(0o644)
+ for temporary in [csr,ext,leaf]:temporary.unlink()
+ config.update(tls_certificate=str(cert),tls_key=str(key))
  target=run/'automatic-install.json';fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
  with os.fdopen(fd,'w')as f:json.dump(config,f)
  print('Automatic clean installation: '+config['base_url']+'. Configure company details, domain and public SSL later in the web panel.',flush=True)
