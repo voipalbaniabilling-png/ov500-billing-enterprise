@@ -1,6 +1,6 @@
-# VOIPALBANIA Billing Enterprise — v1.0.43 / r63
+# VOIPALBANIA Billing Enterprise — v1.0.44 / r64
 
-Clean Ubuntu Server 24.04 amd64 installation. Open a root shell on the new server, download the script and grant executable permission:
+Clean Ubuntu Server 24.04 amd64 installation. In a root shell on the new machine:
 
 ```bash
 curl -fL https://raw.githubusercontent.com/voipalbaniabilling-png/ov500-billing-enterprise/main/install.sh -o install.sh
@@ -8,10 +8,12 @@ chmod +x install.sh
 ./install.sh
 ```
 
-After `./install.sh`, installation runs unattended to completion. Do not create a configuration file or enter credentials during installation. The installer discovers the machine's hardware and local address, generates new private credentials and prints the portal URL, administrator username and password at completion. Use the local IP first, on standard web ports 80/443. Company, domain and public SSL are configured later through the portal. The first administrator login presents license activation. Existing OV500 installations are refused, never overwritten.
+The installation runs unattended. No configuration file, manual credentials or answers are required. The installer discovers the local address and available machine resources, generates private credentials, and prints the portal URL, administrator username and password at completion. Open the local IP first using standard ports 80/443; configure company, domain and public SSL later through the web panel. The first administrator login presents license activation. Existing installations are refused, never overwritten.
 
-Git distributes only the protected package. No operating-company data, customer/carrier records, CDRs, invoices, balances, sessions or working-server credentials are included. Both local package variants use the same unattended entry point with their adjacent files. Resource planning uses the installation environment and existing dynamic maintenance controls; no source-server hardware values are copied. Security updates remain enabled and automatic reboot disabled.
+Git distributes only the protected package. Local open and protected bundles use their adjacent signed archive and metadata with the same `./install.sh` entry point. No operating-company data, customer/carrier identities, CDRs, invoices, balances, sessions or runtime credentials are included.
 
-This revision includes r62 Monitoring and live Engine presentation, terminal technical cleanup eligibility, cleanup lock isolation, complete resumable cleanup cycles, removal of duplicate Engine hover text, payment-form response Content-Type correction and version 1.0.43. It also initializes the previous day's empty monthly CDR structures when a fresh installation occurs on a month boundary, allowing native daily processing and verified backup to proceed. Native rating, routing, wallets, CDR/financial precision and GO–FS recovery are preserved.
+This release retains earlier clean-install corrections and includes the final deployed GO queue/admission/boot/completed-receipt changes, dynamic endpoint reconciliation, stable CDR customer identity, editable FS profile addressing/names and native retirement, dashboard aggregation, typed metadata reads, elimination of housekeeping queries when no cycle can run, indexed security lookups, native temporary read-only SSH payloads and incremental FS journal cursors, conditional dirty/call-map triggers and the optional cron argument default. Financial calculations, routing, roles and existing UI are preserved.
 
-Checks and limits: release notes state exact completed installation and permission tests. Isolated fresh-install tests share the host kernel; they are not external SMTP/merchant acceptance, public-CA issuance, peak-load or complete real-FS traffic acceptance. Financial retention remains protected by default. No experimental snapshot cache or MySQL/RAM policy changes are included.
+Resource planning follows the installation environment and existing maintenance configuration. The MySQL I/O policy feature-detects supported variables and preserves administrator overrides and durability (commit=1, binlog=1, doublewrite enabled). Startup doublewrite grouping128 follows a documented upstream default; this is not live hardware autotuning. No RAID/controller/drive-cache policy is applied. Automatic security updates remain enabled; automatic reboot is disabled. Financial retention remains Protected.
+
+Acceptance scope and limitations are in the release notes. Isolated Ubuntu systems share the host kernel; these checks do not replace physical-server/kernel, public-CA, external SMTP/merchant or full real-FreeSWITCH traffic/load acceptance. No guarantee that all future latency exceeds/never exceeds a threshold is made. Transient package download failures are retried within the target APT retry policy (native default3); partial repository-index failures are detected instead of continuing with missing packages. Permanent dependency/signature errors remain failures, with root-only diagnostics retained on the target.
