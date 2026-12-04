@@ -1,4 +1,4 @@
-# VOIPALBANIA Billing Enterprise — v1.0.45 / r65
+# VOIPALBANIA Billing Enterprise — v1.0.45 / r66
 
 Clean Ubuntu Server 24.04 amd64 installation. In a root shell on the new machine:
 
@@ -12,7 +12,7 @@ The installation runs unattended. No configuration file, manual credentials or a
 
 Git distributes only the protected package. Local open and protected bundles use their adjacent signed archive and metadata with the same `./install.sh` entry point. No operating-company data, customer/carrier identities, CDRs, invoices, balances, sessions or runtime credentials are included.
 
-New in r65: administrator-only critical-alert settings using native SMTP and dynamically enabled FS inventory; native logrotate lock waiting; native read-only Sofia profile/counter fallback with packet evidence explicitly unavailable; compact System Maintenance pagination, clear financial settings links and version1.0.45. No working email recipients or retention activation choices are copied.
+New in r66: independent customer tariffs with native add/edit/delete and separate Dialplans; automatically provisioned empty tariff schema and index; visible-only IP/SIP polling, same-FS row reuse, lightweight dropdown queries, fewer FSManager reads and batched maintenance reads. All previous r65 corrections and version1.0.45 retained. No working email recipients or retention activation choices are copied.
 
 This release retains earlier clean-install corrections and includes the final deployed GO queue/admission/boot/completed-receipt changes, dynamic endpoint reconciliation, stable CDR customer identity, editable FS profile addressing/names and native retirement, dashboard aggregation, typed metadata reads, elimination of housekeeping queries when no cycle can run, indexed security lookups, native temporary read-only SSH payloads and incremental FS journal cursors, conditional dirty/call-map triggers and the optional cron argument default. Financial calculations, routing, roles and existing UI are preserved.
 
