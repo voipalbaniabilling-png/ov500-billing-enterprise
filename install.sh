@@ -29,7 +29,7 @@ trap 'rm -rf -- "$BOOTSTRAP_DIR"' EXIT
 python3 - "$BOOTSTRAP_DIR" <<'PY'
 import pathlib,sys,urllib.request,ssl
 root=pathlib.Path(sys.argv[1])
-base='https://raw.githubusercontent.com/voipalbaniabilling-png/ov500-billing-enterprise/v1.0.45-r67/'
+base='https://raw.githubusercontent.com/voipalbaniabilling-png/ov500-billing-enterprise/v1.0.45-r68/'
 for name in ['download-install.py','release.json']:
  request=urllib.request.Request(base+name,headers={'User-Agent':'VOIPALBANIA-Installer/1.0'})
  with urllib.request.urlopen(request,context=ssl.create_default_context(),timeout=120)as response:
