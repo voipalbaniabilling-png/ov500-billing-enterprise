@@ -1,17 +1,17 @@
 {
-  "sha256": "23274d538b51a8170d9bda11665306731191b71bd6c2edaef15a8df8b366c917",
+  "sha256": "63dff5866a1b85fc40789a304ea52873699b500a6c9ad69f1751a2be2ee769d4",
   "product": "VOIPALBANIA Billing Enterprise + GO",
   "platform": "ubuntu:24.04:amd64",
   "github_release": {
     "repository": "voipalbaniabilling-png/ov500-billing-enterprise",
-    "tag": "v1.0.45-r68",
+    "tag": "v1.0.46-r69",
     "asset": "voipalbania-billing-go-ubuntu24-amd64.tar.gz",
     "signature_asset": "voipalbania-billing-go-ubuntu24-amd64.tar.gz.sig"
   },
-  "protected_version": "r68-20261205",
+  "protected_version": "r69-20261206",
   "published": true,
-  "release_version": "1.0.45",
-  "published_git_release": "https://github.com/voipalbaniabilling-png/ov500-billing-enterprise/releases/tag/v1.0.45-r68",
-  "public_git_tag": "v1.0.45-r68",
+  "release_version": "1.0.46",
+  "published_git_release": "https://github.com/voipalbaniabilling-png/ov500-billing-enterprise/releases/tag/v1.0.46-r69",
+  "public_git_tag": "v1.0.46-r69",
   "local_variant": "protected"
 }
