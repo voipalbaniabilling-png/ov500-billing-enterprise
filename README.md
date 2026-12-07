@@ -1,4 +1,4 @@
-# VOIPALBANIA Billing Enterprise — v1.0.46 / r69
+# VOIPALBANIA Billing Enterprise — v1.0.47 / r70
 
 Clean Ubuntu Server 24.04 amd64 installation. In a root shell on the new machine:
 
@@ -12,7 +12,7 @@ The installation runs unattended. No configuration file, manual credentials or a
 
 Git distributes only the protected package. Local open and protected bundles use their adjacent signed archive and metadata with the same `./install.sh` entry point. No operating-company data, customer/carrier identities, CDRs, invoices, balances, sessions or runtime credentials are included.
 
-New in r69: Named Random CLI pools can be linked explicitly to several carriers without copying number sets. Each carrier can use multiple different pools, while each customer uses one pool per carrier. Shared edits update the common set; Remove from this carrier preserves other links, and confirmed Delete Pool removes it globally. Native number CRUD/CSV/status/select-all/pagination, existing generator rules and incoming authorized CLI behavior are retained. Carrier count follows pool links. Native theme controls, readable dark picker, cancelled hidden searches, batch membership and no-op delta saves are included. Fresh pool tables are empty; no working-server CLI/customer/carrier data or migration snapshots are shipped.
+New in r70: The authorized incoming CLI lookup is combined with the existing carrier/user/shared-pool lookup. Random selection uses the same native RAND query, reducing reads from three to two for random selection and from two to one when the original CLI is authorized. Existing shared/multiple pools and one pool per user/carrier remain unchanged. The FS console now uses a private installation-local Unix notification channel after committed viewer changes. After the channel is verified, no-viewer polling is skipped; missing/broken/unverified channels retain native polling. Disabled/re-enabled servers with valid viewers retain recovery. No new FS agent, network listener, traffic cap or altered financial calculation is introduced.
 
 This release retains earlier clean-install corrections and includes the final deployed GO queue/admission/boot/completed-receipt changes, dynamic endpoint reconciliation, stable CDR customer identity, editable FS profile addressing/names and native retirement, dashboard aggregation, typed metadata reads, elimination of housekeeping queries when no cycle can run, indexed security lookups, native temporary read-only SSH payloads and incremental FS journal cursors, conditional dirty/call-map triggers and the optional cron argument default. Financial calculations, routing, roles and existing UI are preserved.
 
