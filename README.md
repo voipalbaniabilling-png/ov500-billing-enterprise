@@ -1,4 +1,4 @@
-# VOIPALBANIA Billing Enterprise — v1.0.49 / r75
+# VOIPALBANIA Billing Enterprise — v1.0.50 / r76
 
 On a clean Ubuntu Server 24.04 amd64 machine, as root:
 
@@ -20,6 +20,6 @@ chmod +x install-fs.sh
 
 FS installation includes pinned native proxy/early-SDP corrections and full G729 encode/decode backend with upstream source/licenses retained. Native module identity remains mod_g729. No customer traffic profile is opened until validated Billing integration/deploy. Addresses, profiles and credentials come from the actual installation and panel; no test-server constants.
 
-r75 includes independent native carrier-leg purchase clocks, authenticated paired receipts and financial summary corrections. All prior r74 media/settings/Deploy/CLI/report/maintenance/SSL corrections remain; the FS installer is unchanged. No working-server data or RAID/cache policy is included.
+r76 corrects native outgoing-call classification in the existing carrier-leg accounting integration. It accepts native PSTN and absent CALLTYPE as the existing OV500 engine does, instead of requiring OUT. Customer sale uses its native clock; carrier purchase uses each correlated supplier leg. DID/internal and all prior r75 routing, financial, media, CLI, report, maintenance and SSL functions remain. The FS installer is unchanged. No operating data, historical rerating or RAID/cache policy is included.
 
 See release notes for acceptance and limitations. Isolated fresh installations share the host kernel; physical reboot, peak-load, external SMTP/PayPal and public-CA acceptance are separate operational checks.
