@@ -39,7 +39,7 @@ security_prepare(){
 if [[ $MODE == --security-check ]]; then security_check; exit; fi
 if [[ $MODE == --security-prepare ]]; then security_prepare; exit; fi
 verify(){
- python3 - <<'PY'
+ python3 - <<'PY' || return $?
 import socket,xml.etree.ElementTree as E,json
 from pathlib import Path
 c=E.parse('/etc/freeswitch/autoload_configs/event_socket.conf.xml');secret=next(p.get('value') for p in c.iter('param') if p.get('name')=='password')
@@ -59,7 +59,7 @@ for cmd in ['version','status','show channels count','sofia status','module_exis
   if cmd==key:assert body.strip()=='true',key
 s.close();print(json.dumps({'passed':True,'runtime':result},indent=2))
 PY
- systemctl is-active --quiet freeswitch
+ systemctl is-active --quiet freeswitch || return $?
  security_check
 }
 if [[ $MODE == --verify ]]; then verify; exit; fi

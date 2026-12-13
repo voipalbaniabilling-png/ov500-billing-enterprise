@@ -260,6 +260,8 @@ This public guide intentionally contains placeholders only. Never commit the fol
 - [FreeSWITCH Event Socket](https://developer.signalwire.com/freeswitch/integration/event-socket/)
 
 
-## r77 vendor-original installer
+## r78 vendor-original installer
 
 The root install-fs.sh and the copy bundled in both Billing distributions build the same pinned original vendor sources without local media/Sofia patches or a third-party G729 adapter. G729 passthrough remains available. Full G729 conversion requires a compatible official module and licence on the selected FS host. No operating-server configuration or personal SSH connections are distributed.
+
+Installer verification propagates native ESL/service failures and waits for successful readiness before completing. No native FreeSWITCH sources are patched.
