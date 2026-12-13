@@ -1,15 +1,15 @@
 # Connect a Debian 12 FreeSWITCH server to OV500 Billing
 
-This guide describes the complete operator path after installing FreeSWITCH with `fs-server/install-fs.sh`. It contains no site credentials or private addresses. Replace every placeholder with values belonging to the new deployment; never publish the resulting values.
+This guide describes the complete operator path after installing FreeSWITCH with `install-fs.sh`. It contains no site credentials or private addresses. Replace every placeholder with values belonging to the new deployment; never publish the resulting values.
 
 ## 1. Install and verify FreeSWITCH
 
-Clone/download the approved repository on the new Debian 12 FreeSWITCH host, then run these commands from its root directory (where `fs-server/` is present):
+Clone/download the approved repository on the new Debian 12 FreeSWITCH host, then run these commands from its root directory (where `install-fs.sh` is present):
 
 ```sh
-sudo bash fs-server/install-fs.sh --check
-sudo bash fs-server/install-fs.sh --install
-sudo bash fs-server/install-fs.sh --verify
+sudo bash ./install-fs.sh --check
+sudo bash ./install-fs.sh --install
+sudo bash ./install-fs.sh --verify
 ```
 
 The installer builds pinned upstream versions and creates a fresh, isolated FreeSWITCH configuration. It does not copy users, gateways, routes, Billing credentials, or customer data from another server. It deliberately leaves ESL on loopback and XML-Curl pointed to an unconfigured loopback URL. Therefore, a successful installer run means FreeSWITCH is installed and locally verified; it does **not** mean that the Billing connection or live-call path is ready.
@@ -159,7 +159,7 @@ The installer does not install an active firewall policy. Do not flush or replac
 Run the installer's security prerequisite check before handing the host to Billing:
 
 ```sh
-sudo bash fs-server/install-fs.sh --security-check
+sudo bash ./install-fs.sh --security-check
 ```
 
 This checks for Python, nftables tooling, OpenSSH, and a readable nftables ruleset. It does not create a firewall policy or enable Billing-managed protection. That protection is enrolled from the Billing panel after the server has been registered with verified SSH access.
@@ -216,7 +216,7 @@ If validation, ESL, SSH, module checks, or runtime activation fails, stop before
 
 Complete these checks in order:
 
-- On FreeSWITCH: `sudo bash fs-server/install-fs.sh --verify` passes on a fresh untouched install. After changing ESL binding, additionally verify the management listener and ACL without printing the secret.
+- On FreeSWITCH: `sudo bash ./install-fs.sh --verify` passes on a fresh untouched install. After changing ESL binding, additionally verify the management listener and ACL without printing the secret.
 - In Billing: the server is enabled, ESL status is reachable, the SSH fingerprint matches the trusted console, and the expected per-server Engine is running/healthy.
 - On FreeSWITCH: `sofia status` shows only the intended generated profiles; inspect gateways and confirm each configured carrier is represented by the expected profile.
 - On FreeSWITCH and Billing: XML-Curl dialplan/directory requests reach the correct server-specific Billing API endpoint over HTTPS and authenticate successfully; the Billing API accepts only that server's credential.
@@ -258,3 +258,8 @@ This public guide intentionally contains placeholders only. Never commit the fol
 
 - [FreeSWITCH Access Control Lists](https://developer.signalwire.com/freeswitch/integration/acls/)
 - [FreeSWITCH Event Socket](https://developer.signalwire.com/freeswitch/integration/event-socket/)
+
+
+## r77 vendor-original installer
+
+The root install-fs.sh and the copy bundled in both Billing distributions build the same pinned original vendor sources without local media/Sofia patches or a third-party G729 adapter. G729 passthrough remains available. Full G729 conversion requires a compatible official module and licence on the selected FS host. No operating-server configuration or personal SSH connections are distributed.
