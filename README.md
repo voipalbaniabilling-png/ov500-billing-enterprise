@@ -1,4 +1,4 @@
-# VOIPALBANIA Billing Enterprise — 1.0.50 / r78
+# VOIPALBANIA Billing Enterprise — 1.0.51 / r79
 
 On a clean Ubuntu Server 24.04 amd64 host, as root:
 
@@ -25,3 +25,12 @@ G729 passthrough uses the original module. Full G729 encode/decode is not instal
 r78 aligns Billing's no-transcoding codec selection across both call legs using documented native FS variables, preserves configured user/carrier policies and the independent A/B financial clocks, and withdraws the earlier local FS media patches. Existing UI, roles, currencies, report time zones, financial engines, web permissions and other prior corrections remain. The public FS script and the copy in each Billing setup are identical.
 
 Only the protected archive, signature and checksums are published as release assets. Source/installer history and detailed release notes remain available. Isolated acceptance shares the host kernel; physical reboot/power loss, peak traffic, external SMTP/merchant/public-CA acceptance are separate operational checks.
+
+## r79 updates
+
+- Shared central prepaid/postpaid reservations use the qualified R3 deadline controller, with fresh reauthorization when a delayed grant can no longer be safely used. The existing configured minimum remains supported; no universal fixed lifetime or new traffic cap is introduced. Billing adapts to native multi-FS servers; no FreeSWITCH patch.
+- Reuse the parsed immutable credit snapshot in each PHP worker only when the freshly locked SQL snapshot still matches its digest. Central balances and reservations remain authoritative in SQL. Retire cache entries with the worker's current call group/settlement.
+- Calls reporting supports Seconds or Minutes (min:sec) in existing columns and CSV/TXT/XLS/XLSX for administrator/customer/reseller. Filtering uses the same original seconds; costs, rating, roles, currencies and time zones are unchanged. Advanced filters start closed with +.
+- Fresh installation enables the same approved adaptive reservation mode. Both clean variants retain empty schemas and Protected financial retention; no working-server configuration, credentials or data are packaged.
+
+The vendor-original FS installer is byte-identical to r78 and remains unpatched. Only the protected setup is published. Local/full public installation and acceptance results are recorded in the release after completion. Isolated guests share the133host kernel; external SMTP/merchant/CA, physical reboot/power loss and universal peak-load guarantees are not implied.
