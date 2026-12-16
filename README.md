@@ -12,9 +12,10 @@ Use the newly generated credentials printed by the installer. Keep the protected
 
 ## r81 approved corrections
 
-- Native final `GATEWAY_DOWN` with no answer, billed time or created supplier-leg identity now follows the existing native Billing closure instead of waiting indefinitely for a nonexistent carrier CDR. Source failure reporting is retained; real supplier legs and their independent clocks still require native financial evidence.
-- Unchanged `pending` credit checkpoints are no longer rewritten merely for a new unused proposal token/deadline. All identity/source/clock validations remain; real checkpoint changes, active authorizations, central reservations and native final settlement remain authoritative.
-- Both clean variants retain r79 central adaptive multi-FS prepaid/postpaid reservation, immutable parsed snapshot caching and Calls seconds/min:sec display/export. Native finance, currencies, time zones, roles, UI and configured web privileges are preserved.
+- Owner-authorized Deploy & Apply may proceed with active channels; native activation verification and rollback are retained. A required native profile restart can interrupt calls.
+- Go distinguishes native-confirmed channel disappearance before admission from genuine engine errors. The admission remains refused without creating a financial session; wrong-profile/uncertain failures remain errors.
+- Native final INVALID_GATEWAY without answer, billed clocks or supplier-leg identity closes through the existing failed-call path instead of waiting for a nonexistent carrier receipt. Real supplier legs retain independent native clock and settlement checks.
+- All r80 GATEWAY_DOWN closure and unchanged pending-checkpoint write deduplication corrections are inherited, together with qualified adaptive central multi-FS reservations and Calls seconds/min:sec display/export. Native finance, currencies, time zones, roles, UI and configured web privileges are preserved.
 
 No working-server customers, carriers, CDRs, invoices, balances, sessions, runtime credentials or personal network/SSH configuration are included. Financial retention remains Protected on fresh installation. Individual RAID/cache settings are excluded.
 
