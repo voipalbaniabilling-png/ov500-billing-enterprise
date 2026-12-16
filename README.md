@@ -1,4 +1,4 @@
-# VOIPALBANIA Billing Enterprise — 1.0.51 / r79
+# VOIPALBANIA Billing Enterprise — 1.0.52 / r80
 
 On a clean Ubuntu Server 24.04 amd64 host, as root:
 
@@ -34,3 +34,15 @@ Only the protected archive, signature and checksums are published as release ass
 - Fresh installation enables the same approved adaptive reservation mode. Both clean variants retain empty schemas and Protected financial retention; no working-server configuration, credentials or data are packaged.
 
 The vendor-original FS installer is byte-identical to r78 and remains unpatched. Only the protected setup is published. Local/full public installation and acceptance results are recorded in the release after completion. Isolated guests share the133host kernel; external SMTP/merchant/CA, physical reboot/power loss and universal peak-load guarantees are not implied.
+
+## r80 approved corrections
+
+- Native final `GATEWAY_DOWN` with no answer, billed time or created supplier-leg identity now follows the existing native Billing closure instead of waiting indefinitely for a nonexistent carrier CDR. Source failure reporting is retained; real supplier legs and their independent clocks still require native financial evidence.
+- Unchanged `pending` credit checkpoints are no longer rewritten merely for a new unused proposal token/deadline. All identity/source/clock validations remain; real checkpoint changes, active authorizations, central reservations and native final settlement remain authoritative.
+- Both clean variants retain r79 central adaptive multi-FS prepaid/postpaid reservation, immutable parsed snapshot caching and Calls seconds/min:sec display/export. Native finance, currencies, time zones, roles, UI and configured web privileges are preserved.
+
+No working-server customers, carriers, CDRs, invoices, balances, sessions, runtime credentials or personal network/SSH configuration are included. Financial retention remains Protected on fresh installation. Individual RAID/cache settings are excluded.
+
+The original-vendor FreeSWITCH installer is unchanged and unpatched. Full G729 encode/decode is not bundled.
+
+Both local ./install.sh installations and installed regression/permission checks are verified before publication. The public raw-main bootstrap receives its own fresh-install verification after publication. Guests share the test-host kernel; no physical reboot/power-loss, peak-traffic, external SMTP/merchant/public-CA or universal latency guarantee is implied. These changes do not constitute a guarantee that every source of processing latency has been eliminated.
