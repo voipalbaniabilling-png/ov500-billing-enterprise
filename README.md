@@ -1,4 +1,4 @@
-# VOIPALBANIA Billing Enterprise — 1.0.54 / r82
+# VOIPALBANIA Billing Enterprise — 1.0.55 / r83
 
 On a clean Ubuntu Server 24.04 amd64 host, as root:
 
@@ -8,16 +8,17 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Use the newly generated credentials printed by the installer. Keep the protected archive and signature adjacent for local offline archive selection. The installer verifies the signed archive and refuses to overwrite an existing installation.
+Use the new installation credentials printed by the installer. For a local archive installation, keep the protected archive and its signature adjacent to the installer. The bootstrap verifies SHA256 and the Ed25519 signature. Existing installations are protected against accidental overwrite.
 
-## r82 approved corrections
+## r83 approved corrections
 
-- Native final INVALID_PROFILE and INVALID_URL join the qualified pre-carrier failure closure: final no-answer, no billed clocks, no supplier identity and matching native failure evidence are required. Real supplier legs remain protected.
-- Private PHP→Go reservation quotes omit an informational actual-cost calculation that the Go consumer does not use. Input validation, protected exposure, grants, locked central funds, native final settlement and legacy callers retain their established behavior.
-- All previously qualified r81/r80 corrections and adaptive central multi-FS prepaid/postpaid reservations are inherited, together with Calls seconds/min:sec display and exports. Native customer/carrier finance, currencies, time zones, roles, UI and web privileges are preserved.
+- DNC and Blocked CLI use the saved account-specific number or prefix at its full length. Fixed ten-digit truncation and an unnecessary four-digit minimum are removed. Native destination normalization, required-field validation, tenant/account isolation and rejection behavior remain in use.
+- Calls reports display filtered global totals for supplier duration, purchase cost and sale cost, with Records Count on the same footer row. Totals include all matching records rather than only the visible page; existing pagination, customer/reseller scope, identity filters and exports remain intact.
+- Duration totals follow the existing seconds or minutes:seconds selector without changing stored clocks. The compact footer inherits the native CDR typography and theme colors, including light/dark appearance.
+- Exact decimal sums and count share the report aggregate, avoiding an additional full CDR read. Existing historical currency units remain authoritative; this revision does not introduce new conversion into the administrator reference currency.
 
-No working-server customers, carriers, CDRs, invoices, balances, sessions, runtime credentials or personal network/SSH configuration are included. Financial retention remains Protected on fresh installation. Individual RAID/cache settings are excluded.
+All prior qualified central multi-FS reservation, independent native supplier/customer billing, routing, tax, bundle, report, maintenance, security, role and deployment behavior is inherited unchanged. The Go binary and original-vendor unpatched FreeSWITCH installer are unchanged. No individual RAID/cache setting is distributed.
 
-The original-vendor FreeSWITCH installer is unchanged and unpatched. Full G729 encode/decode is not bundled.
+Clean packages contain no operating customers, carriers, personal rates, CDRs, invoices, wallets, sessions, credentials or network/SSH settings. Credentials and runtime configuration are generated/discovered on the new installation. Financial retention starts Protected. Native web write privileges remain scoped to the required data/work paths; application code and root secrets stay protected.
 
-Both local ./install.sh installations and installed regression/permission checks are verified before publication. The public raw-main bootstrap receives its own fresh-install verification after publication. Guests share the test-host kernel; no physical reboot/power-loss, peak-traffic, external SMTP/merchant/public-CA or universal latency guarantee is implied. Prior historical 4.9-second request attribution remains a separate investigation; r82 does not claim it solved.
+Both local setup variants receive actual unattended ./install.sh installation and installed financial, reservation, permissions, role/export and browser checks before release publication. The public raw-main bootstrap receives a separate fresh-install verification after publication, recorded in the release notes. Tests share the test-host kernel; physical reboot/power-loss, peak traffic, external SMTP/merchant/public-CA acceptance and universal latency guarantees are outside this evidence. Historical latency attribution remains a separate investigation.
