@@ -1,4 +1,10 @@
-# VOIPALBANIA Billing Enterprise — 1.0.56 / r84
+## Release 1.0.57 / r85
+
+Adds the approved FS dashboard historical CDR identity reader and empty reporting schema, viewer-currency financial display, CDR-style period selection with per-viewer/FS browser preference, and configurable live-only refresh. Financial/history polling keeps its existing independent intervals. Hidden pages stop timers and in-flight guards avoid duplicate work. The financial reader reuses coverage results within the request; it does not change rating, wallets, invoices or the vendor FreeSWITCH installation. A 30-day query still has measurable cost; this release does not claim instantaneous financial reads.
+
+Both local clean distributions passed unattended ./install.sh installs, generated-login browser checks, two PHP pool checks, installed-source parity and web permissions. Public Git installation will be independently verified after publication. The open distribution remains strictly local; this repository distributes the protected package. No operating customer, carrier, CDR, invoice or credential data is included.
+
+# VOIPALBANIA Billing Enterprise — 1.0.57 / r85
 
 Protected Git distribution. On a clean Ubuntu Server 24.04 amd64 host, as root:
 
