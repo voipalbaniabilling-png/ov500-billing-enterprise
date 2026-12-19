@@ -1,6 +1,6 @@
-# VOIPALBANIA Billing Enterprise — 1.0.55 / r83
+# VOIPALBANIA Billing Enterprise — 1.0.56 / r84
 
-On a clean Ubuntu Server 24.04 amd64 host, as root:
+Protected Git distribution. On a clean Ubuntu Server 24.04 amd64 host, as root:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/voipalbaniabilling-png/ov500-billing-enterprise/main/install.sh -o install.sh
@@ -8,17 +8,19 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Use the new installation credentials printed by the installer. For a local archive installation, keep the protected archive and its signature adjacent to the installer. The bootstrap verifies SHA256 and the Ed25519 signature. Existing installations are protected against accidental overwrite.
+The protected bootstrap fetches the pinned signed Git release, verifies SHA256/Ed25519 and performs the complete native unattended installation. Use the new generated installation credentials printed at completion. Existing installations are protected against accidental overwrite. The separate unprotected distribution uses its adjacent LOCAL archive and local installer only; its entry point has no Git download/fallback.
 
-## r83 approved corrections
+## Approved 19 December corrections
 
-- DNC and Blocked CLI use the saved account-specific number or prefix at its full length. Fixed ten-digit truncation and an unnecessary four-digit minimum are removed. Native destination normalization, required-field validation, tenant/account isolation and rejection behavior remain in use.
-- Calls reports display filtered global totals for supplier duration, purchase cost and sale cost, with Records Count on the same footer row. Totals include all matching records rather than only the visible page; existing pagination, customer/reseller scope, identity filters and exports remain intact.
-- Duration totals follow the existing seconds or minutes:seconds selector without changing stored clocks. The compact footer inherits the native CDR typography and theme colors, including light/dark appearance.
-- Exact decimal sums and count share the report aggregate, avoiding an additional full CDR read. Existing historical currency units remain authoritative; this revision does not introduce new conversion into the administrator reference currency.
+- Monetary reports follow the configured viewer currency: the administrator active web base currency; customers/resellers their own account currency. Existing native exchange-rate refresh and decimal Billing_fx arithmetic are reused, without a fixed operational currency or exchange rate.
+- CDR costs, complete filtered totals and exports, Monin/dashboard, QoS aggregation/sorting, business/payment/call-usage reports, account-list balances and destination rate lists use the selected viewer denomination. Missing required nonzero conversion rates fail explicitly rather than silently relabelling or zeroing money.
+- Purchase/sale/reseller display precision follows the native recorded financial precision. Unnecessary trailing zeros are removed, without changing stored CDRs, ledgers, wallets, reservations, invoices or tariff write inputs. Existing CDR footer layout, columns, seconds/minutes control and theme styling are preserved.
+- Customer/reseller This Month dashboard links open the current calendar month in the viewer reporting zone; Today opens that day. Existing CDR filters and role isolation remain intact.
+- Incoming rate CSV export checks its result after fetching it. Native billing/routing/tax/bundle/invoice engines and original contractual currency are preserved. Reporting valuation at latest available rates does not rerate historical transactions or rewrite original financial documents.
+- Monin shares the required monetary aggregate, reuses the existing connection and avoids per-row FX queries. Cached/native read representation includes financial precision metadata. No new server-specific constants, FS patches or installed FS agents are introduced.
 
-All prior qualified central multi-FS reservation, independent native supplier/customer billing, routing, tax, bundle, report, maintenance, security, role and deployment behavior is inherited unchanged. The Go binary and original-vendor unpatched FreeSWITCH installer are unchanged. No individual RAID/cache setting is distributed.
+All previous approved fixes, including account-scoped DNC/CLI prefix rules, central multi-FS reservations, independent supplier/customer billing, native time zones, maintenance/security/deployment and two PHP pools, remain included. The Go binary and original vendor FreeSWITCH installer are unchanged. No individual RAID/cache setting is distributed.
 
-Clean packages contain no operating customers, carriers, personal rates, CDRs, invoices, wallets, sessions, credentials or network/SSH settings. Credentials and runtime configuration are generated/discovered on the new installation. Financial retention starts Protected. Native web write privileges remain scoped to the required data/work paths; application code and root secrets stay protected.
+Both distributions are clean fresh-install packages: no working customers, carriers, personal rates, CDRs, invoices, wallets, sessions, credentials or network/SSH settings. Runtime configuration and credentials are generated/discovered on installation. Financial retention starts Protected. Required web work/upload/XML paths remain writable; application code and private secrets remain protected.
 
-Both local setup variants receive actual unattended ./install.sh installation and installed financial, reservation, permissions, role/export and browser checks before release publication. The public raw-main bootstrap receives a separate fresh-install verification after publication, recorded in the release notes. Tests share the test-host kernel; physical reboot/power-loss, peak traffic, external SMTP/merchant/public-CA acceptance and universal latency guarantees are outside this evidence. Historical latency attribution remains a separate investigation.
+The two local full-install candidates receive installation, generated-login, actual installed correction, web-permission, financial and reservation tests before publication. The published raw-main Git entry point receives its own full fresh installation and acceptance after publication. Tests share the test-host kernel; physical reboot/power loss, peak traffic, operational external licence/SMTP/merchant/public-CA acceptance and universal latency guarantees are outside this evidence.
