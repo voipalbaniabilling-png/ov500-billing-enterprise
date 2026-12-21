@@ -1,10 +1,10 @@
-## Release 1.0.57 / r85
+## Release 1.0.58 / r86
 
-Adds the approved FS dashboard historical CDR identity reader and empty reporting schema, viewer-currency financial display, CDR-style period selection with per-viewer/FS browser preference, and configurable live-only refresh. Financial/history polling keeps its existing independent intervals. Hidden pages stop timers and in-flight guards avoid duplicate work. The financial reader reuses coverage results within the request; it does not change rating, wallets, invoices or the vendor FreeSWITCH installation. A 30-day query still has measurable cost; this release does not claim instantaneous financial reads.
+Includes the approved 21 December corrections: saved browser live-refresh preferences scoped by viewer and FreeSWITCH server; fewer duplicate MySQL metadata reads in dynamic resource capacity checks; index-based domain-job retention preserving the existing age/count policy. Two PHP pools, native rating/wallet/reservation/CDR/invoice behavior, viewer currency/time zones, UI and unpatched FreeSWITCH installer are preserved. No operational data or credentials shipped.
 
-Both local clean distributions passed unattended ./install.sh installs, generated-login browser checks, two PHP pool checks, installed-source parity and web permissions. Public Git installation will be independently verified after publication. The open distribution remains strictly local; this repository distributes the protected package. No operating customer, carrier, CDR, invoice or credential data is included.
+The open distribution installs only from its adjacent local archive and signature; this repository distributes the protected Git installer. Local candidate acceptance and a full public raw-main fresh installation are verified separately. See the release notes for completed acceptance evidence and limitations.
 
-# VOIPALBANIA Billing Enterprise — 1.0.57 / r85
+# VOIPALBANIA Billing Enterprise — 1.0.58 / r86
 
 Protected Git distribution. On a clean Ubuntu Server 24.04 amd64 host, as root:
 
