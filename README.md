@@ -1,20 +1,8 @@
-## Release 1.0.58 / r86
+# Release 1.0.59 / r87
 
-Includes the approved 21 December corrections: saved browser live-refresh preferences scoped by viewer and FreeSWITCH server; fewer duplicate MySQL metadata reads in dynamic resource capacity checks; index-based domain-job retention preserving the existing age/count policy. Two PHP pools, native rating/wallet/reservation/CDR/invoice behavior, viewer currency/time zones, UI and unpatched FreeSWITCH installer are preserved. No operational data or credentials shipped.
+Includes the approved 22 December Go CDR write isolation and corrected dynamic working-RAM accounting. Completed disk receipts no longer consume the working-RAM budget. The intermediate per-write disk capacity probes are excluded. Native rating, central multi-FS reservations, financial results, currencies, time zones, UI and the unpatched FreeSWITCH installer are preserved. Clean packages contain no operating records or credentials.
 
-The open distribution installs only from its adjacent local archive and signature; this repository distributes the protected Git installer. Local candidate acceptance and a full public raw-main fresh installation are verified separately. See the release notes for completed acceptance evidence and limitations.
-
-# VOIPALBANIA Billing Enterprise — 1.0.58 / r86
-
-Protected Git distribution. On a clean Ubuntu Server 24.04 amd64 host, as root:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/voipalbaniabilling-png/ov500-billing-enterprise/main/install.sh -o install.sh
-chmod +x install.sh
-./install.sh
-```
-
-The protected bootstrap fetches the pinned signed Git release, verifies SHA256/Ed25519 and performs the complete native unattended installation. Use the new generated installation credentials printed at completion. Existing installations are protected against accidental overwrite. The separate unprotected distribution uses its adjacent LOCAL archive and local installer only; its entry point has no Git download/fallback.
+Both package installation entry points are verified through clean unattended installations with generated admin credentials, web permissions and two PHP pools. The open distribution installs exclusively from its adjacent local archive and signature; the public protected distribution uses this Git bootstrap. Public standalone network installation is verified separately after publication. No physical reboot, peak traffic or universal latency guarantee.
 
 ## Approved 19 December corrections
 
