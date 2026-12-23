@@ -1,6 +1,6 @@
-# Release 1.0.59 / r87
+# Release 1.0.60 / r88
 
-Includes the approved 22 December Go CDR write isolation and corrected dynamic working-RAM accounting. Completed disk receipts no longer consume the working-RAM budget. The intermediate per-write disk capacity probes are excluded. Native rating, central multi-FS reservations, financial results, currencies, time zones, UI and the unpatched FreeSWITCH installer are preserved. Clean packages contain no operating records or credentials.
+Includes the approved 23 December independent per-call admission and renewal, shorter validated financial transactions, and reduced ringing renewal work. Completed disk receipts no longer consume the working-RAM budget. The intermediate per-write disk capacity probes are excluded. Native rating, central multi-FS reservations, financial results, currencies, time zones, UI and the unpatched FreeSWITCH installer are preserved. Clean packages contain no operating records or credentials.
 
 Both package installation entry points are verified through clean unattended installations with generated admin credentials, web permissions and two PHP pools. The open distribution installs exclusively from its adjacent local archive and signature; the public protected distribution uses this Git bootstrap. Public standalone network installation is verified separately after publication. No physical reboot, peak traffic or universal latency guarantee.
 
