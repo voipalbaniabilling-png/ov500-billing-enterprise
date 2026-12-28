@@ -240,9 +240,8 @@ def main():
  if not a.prepare and not a.config and not a.automatic:ap.error('--config is required for plan/apply/verify; use --prepare to validate the package only')
  if a.apply and os.geteuid()!=0:raise ValueError('Root required to install')
  meta=json.loads(pathlib.Path(a.release).read_text());sha=meta.get('sha256','')
- if not a.archive and (HERE/'SETUP.json').is_file():
-  local=json.loads((HERE/'SETUP.json').read_text());name=pathlib.Path(local.get('archive','')).name
-  if local.get('sha256')==sha and name.endswith('.tar.gz') and (HERE/name).is_file():a.archive=str(HERE/name)
+ # Default protected installation always fetches the pinned Git release.
+ # An offline archive is accepted only when explicitly supplied with --archive.
  if not isinstance(sha,str) or not re.fullmatch('[0-9a-f]{64}',sha):raise ValueError('A trusted release SHA256 is required')
  if a.signature and not a.archive:ap.error('--signature is only valid with --archive')
  url=release_url(meta) if not a.archive else None
